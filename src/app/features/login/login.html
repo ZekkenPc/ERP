@@ -1,26 +1,24 @@
+<p-toast></p-toast>
+
 <div class="login-container">
   <p-card header="Iniciar Sesión" [style]="{ width: '350px' }">
-    <div class="form-layout">
+    <form [formGroup]="loginForm" (ngSubmit)="onLogin()" class="form-layout">
       <div class="field">
-        <label>Email</label>
-        <input type="text" pInputText class="w-full" placeholder="usuario@correo.com" />
+        <label>Usuario</label>
+        <input type="text" pInputText formControlName="username" class="w-full" />
       </div>
+
       <div class="field">
         <label>Contraseña</label>
-        <p-password [feedback]="false" styleClass="w-full" inputStyleClass="w-full"></p-password>
+        <p-password
+          formControlName="password"
+          [feedback]="false"
+          styleClass="w-full"
+          inputStyleClass="w-full"
+        ></p-password>
       </div>
-      <p-button label="Entrar" icon="pi pi-sign-in" styleClass="w-full"></p-button>
-      <a
-        routerLink="/"
-        style="
-          text-align: center;
-          display: block;
-          margin-top: 1rem;
-          color: #3b82f6;
-          text-decoration: none;
-        "
-        >Volver al inicio</a
-      >
-    </div>
+
+      <p-button label="Entrar" icon="pi pi-sign-in" type="submit" styleClass="w-full"></p-button>
+    </form>
   </p-card>
 </div>
