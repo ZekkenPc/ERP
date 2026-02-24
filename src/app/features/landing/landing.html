@@ -1,0 +1,29 @@
+<div class="landing-page">
+  <p-menubar [model]="items">
+    <ng-template pTemplate="start">
+      <b style="color: #3b82f6; font-size: 1.5rem">MiApp</b>
+    </ng-template>
+    <ng-template pTemplate="end">
+      <p-button
+        label="Login"
+        [outlined]="true"
+        routerLink="/auth/login"
+        styleClass="p-button-sm"
+      ></p-button>
+      <p-button
+        label="Registro"
+        routerLink="/auth/register"
+        styleClass="p-button-sm"
+        [style]="{ 'margin-left': '10px' }"
+      ></p-button>
+    </ng-template>
+  </p-menubar>
+
+  <main class="hero">
+    <div class="hero-text">
+      <h1>Bienvenido a <span class="blue">Mi Proyecto</span></h1>
+      <p>Gestionado exclusivamente con PrimeNG y CSS nativo.</p>
+      <p-button label="Comenzar" icon="pi pi-rocket"></p-button>
+    </div>
+  </main>
+</div>

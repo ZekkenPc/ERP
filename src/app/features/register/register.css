@@ -1,0 +1,51 @@
+/* Contenedor principal centrado */
+.register-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background-color: #f1f5f9; /* Color de fondo suave */
+  padding: 1rem;
+}
+
+/* Espaciado interno del formulario */
+.form-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* Estilo para las etiquetas y sus inputs */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.field label {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: #475569;
+}
+
+/* Asegurar que los componentes de PrimeNG ocupen todo el ancho */
+.w-full {
+  width: 100%;
+}
+
+/* Estilo del enlace inferior */
+.footer-link {
+  text-align: center;
+  font-size: 0.9rem;
+  margin-top: 0.5rem;
+}
+
+.footer-link a {
+  color: #3b82f6;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.footer-link a:hover {
+  text-decoration: underline;
+}
