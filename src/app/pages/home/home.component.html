@@ -1,9 +1,79 @@
-<div class="container">
-    <h1>Angular con PrimeNG</h1>
-
-    <div class="botones">
-        <button class="btn-verde" routerLink="/">Página Principal</button>
-        <button class="btn-azul" routerLink="/login">Iniciar Sesión</button>
-        <button class="btn-morado" routerLink="/register">Registro</button>
+<div
+  style="
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--surface-ground);
+  "
+>
+  <!-- Navbar -->
+  <div
+    style="
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      background-color: var(--surface-card);
+      border-bottom: 1px solid var(--surface-border);
+    "
+  >
+    <div style="font-size: 1.5rem; font-weight: bold; color: var(--primary-color)">ERP System</div>
+    <div style="display: flex; gap: 1rem">
+      <button class="p-button p-button-text" routerLink="/login">Iniciar Sesión</button>
+      <button class="p-button p-button-outlined" routerLink="/register">Registro</button>
     </div>
+  </div>
+
+  <!-- Content -->
+  <div style="flex: 1; padding: 4rem 2rem; max-width: 1200px; margin: 0 auto; width: 100%">
+    <div style="text-align: center; margin-bottom: 4rem">
+      <h1 style="font-size: 3rem; margin-bottom: 1rem; color: var(--text-color)">
+        Bienvenido a tu ERP
+      </h1>
+      <p style="font-size: 1.25rem; color: var(--text-color-secondary)">
+        Gestión integral para optimizar los recursos de tu empresa.
+      </p>
+    </div>
+
+    <!-- Cards Grid -->
+    <div
+      style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem"
+    >
+      <!-- Misión -->
+      <div class="p-card" style="padding: 1.5rem; height: 100%">
+        <h3 style="color: var(--primary-color); margin-top: 0">Misión</h3>
+        <p style="color: var(--text-color-secondary); line-height: 1.6">
+          Proporcionar soluciones tecnológicas integrales que optimicen la gestión empresarial,
+          impulsando la eficiencia y el crecimiento sostenible.
+        </p>
+      </div>
+
+      <!-- Visión -->
+      <div class="p-card" style="padding: 1.5rem; height: 100%">
+        <h3 style="color: var(--primary-color); margin-top: 0">Visión</h3>
+        <p style="color: var(--text-color-secondary); line-height: 1.6">
+          Ser el referente líder en sistemas ERP, reconocidos por nuestra innovación, calidad y
+          compromiso con la transformación digital.
+        </p>
+      </div>
+
+      <!-- Valores -->
+      <div class="p-card" style="padding: 1.5rem; height: 100%">
+        <h3 style="color: var(--primary-color); margin-top: 0">Valores</h3>
+        <p style="color: var(--text-color-secondary); line-height: 1.6">
+          Innovación, Integridad, Compromiso con el cliente, Trabajo en equipo y Excelencia en cada
+          desarrollo.
+        </p>
+      </div>
+
+      <!-- Objetivos -->
+      <div class="p-card" style="padding: 1.5rem; height: 100%">
+        <h3 style="color: var(--primary-color); margin-top: 0">Objetivos</h3>
+        <p style="color: var(--text-color-secondary); line-height: 1.6">
+          Facilitar la toma de decisiones, automatizar procesos operativos y centralizar la
+          información para un control total.
+        </p>
+      </div>
+    </div>
+  </div>
 </div>
