@@ -1,0 +1,39 @@
+﻿<app-slidebar [(visible)]="sidebarVisible"></app-slidebar>
+
+<p-toolbar>
+  <ng-template pTemplate="start">
+    <p-button icon="pi pi-bars" [text]="true" severity="secondary" (onClick)="sidebarVisible = true"></p-button>
+    <span style="font-weight:600; margin-left:0.5rem;">Tablero Kanban</span>
+  </ng-template>
+  <ng-template pTemplate="end">
+    <p-button label="Nuevo Ticket" icon="pi pi-plus" [ngStyle]="{'margin-right':'1rem'}"></p-button>
+    <p-avatar [label]="usuario.charAt(0).toUpperCase()" shape="circle" style="cursor:pointer" (click)="userMenu.toggle($event)"></p-avatar>
+    <p-menu #userMenu [model]="userMenuItems" [popup]="true"></p-menu>
+  </ng-template>
+</p-toolbar>
+
+<div style="display:flex; gap:1rem; padding:2rem; overflow-x:auto;">
+  <div *ngFor="let col of columnas" style="min-width:260px; flex:1;">
+    <div style="font-weight:600; margin-bottom:1rem; padding:0.5rem; background:var(--surface-card); border-radius:8px; text-align:center;">
+      {{ col }} <span style="color:var(--text-color-secondary)">({{ ticketsPorColumna(col).length }})</span>
+    </div>
+
+    <div *ngFor="let ticket of ticketsPorColumna(col)" style="margin-bottom:0.75rem;">
+      <p-card [routerLink]="['/ticket', ticket.id]" [ngStyle]="{'cursor':'pointer'}">
+        <div style="font-weight:500; margin-bottom:0.5rem;">{{ ticket.titulo }}</div>
+        <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.85rem; color:var(--text-color-secondary);">
+          <span><i class="pi pi-user" style="margin-right:4px"></i>{{ ticket.asignado }}</span>
+          <p-tag [value]="ticket.prioridad" [severity]="prioridadSeverity(ticket.prioridad)"></p-tag>
+        </div>
+        <div style="font-size:0.8rem; color:var(--text-color-secondary); margin-top:0.5rem;">
+          <i class="pi pi-calendar" style="margin-right:4px"></i>{{ ticket.fechaLimite }}
+        </div>
+        <div style="display:flex; gap:0.25rem; margin-top:0.75rem; flex-wrap:wrap;">
+          <p-button *ngFor="let c of columnas" [label]="c" [text]="true" size="small"
+            [disabled]="ticket.estado === c" (onClick)="moverTicket(ticket, c)"></p-button>
+        </div>
+      </p-card>
+    </div>
+  </div>
+</div>
+<p-toast></p-toast>

@@ -1,0 +1,49 @@
+﻿<app-slidebar [(visible)]="sidebarVisible"></app-slidebar>
+
+<p-toolbar>
+  <ng-template pTemplate="start">
+    <p-button icon="pi pi-bars" [text]="true" severity="secondary" (onClick)="sidebarVisible = true"></p-button>
+    <span style="font-weight:600; margin-left:0.5rem;">Lista de Tickets</span>
+  </ng-template>
+  <ng-template pTemplate="end">
+    <p-button label="Nuevo Ticket" icon="pi pi-plus" [ngStyle]="{'margin-right':'1rem'}" routerLink="/kanban"></p-button>
+    <p-avatar [label]="usuario.charAt(0).toUpperCase()" shape="circle" style="cursor:pointer" (click)="userMenu.toggle($event)"></p-avatar>
+    <p-menu #userMenu [model]="userMenuItems" [popup]="true"></p-menu>
+  </ng-template>
+</p-toolbar>
+
+<div style="padding:2rem;">
+  <div style="display:flex; gap:1rem; margin-bottom:1.5rem; flex-wrap:wrap;">
+    <p-select [options]="estadoOpts" [(ngModel)]="filtroEstado" optionLabel="label" optionValue="value" placeholder="Estado"></p-select>
+    <p-select [options]="prioridadOpts" [(ngModel)]="filtroPrioridad" optionLabel="label" optionValue="value" placeholder="Prioridad"></p-select>
+    <p-button label="Mis Tickets" icon="pi pi-user" [text]="true"></p-button>
+    <p-button label="Sin Asignar" icon="pi pi-question-circle" [text]="true"></p-button>
+    <p-button label="Alta Prioridad" icon="pi pi-exclamation-triangle" [text]="true" severity="danger"></p-button>
+  </div>
+
+  <p-table [value]="ticketsFiltrados" [paginator]="true" [rows]="10" styleClass="p-datatable-gridlines">
+    <ng-template pTemplate="header">
+      <tr>
+        <th pSortableColumn="id">ID <p-sortIcon field="id"></p-sortIcon></th>
+        <th pSortableColumn="titulo">Titulo <p-sortIcon field="titulo"></p-sortIcon></th>
+        <th pSortableColumn="estado">Estado <p-sortIcon field="estado"></p-sortIcon></th>
+        <th pSortableColumn="asignado">Asignado <p-sortIcon field="asignado"></p-sortIcon></th>
+        <th pSortableColumn="prioridad">Prioridad <p-sortIcon field="prioridad"></p-sortIcon></th>
+        <th pSortableColumn="fechaLimite">Fecha Limite <p-sortIcon field="fechaLimite"></p-sortIcon></th>
+        <th>Acciones</th>
+      </tr>
+    </ng-template>
+    <ng-template pTemplate="body" let-ticket>
+      <tr>
+        <td>#{{ ticket.id }}</td>
+        <td>{{ ticket.titulo }}</td>
+        <td><p-tag [value]="ticket.estado"></p-tag></td>
+        <td>{{ ticket.asignado }}</td>
+        <td><p-tag [value]="ticket.prioridad" [severity]="prioridadSeverity(ticket.prioridad)"></p-tag></td>
+        <td>{{ ticket.fechaLimite }}</td>
+        <td><p-button icon="pi pi-eye" [text]="true" [routerLink]="['/ticket', ticket.id]"></p-button></td>
+      </tr>
+    </ng-template>
+  </p-table>
+</div>
+<p-toast></p-toast>

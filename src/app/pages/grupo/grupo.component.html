@@ -1,5 +1,26 @@
+﻿<app-slidebar [(visible)]="sidebarVisible"></app-slidebar>
+<p-toolbar style="margin-bottom: 0">
+  <ng-template pTemplate="start">
+    <p-button
+      icon="pi pi-bars"
+      [text]="true"
+      severity="secondary"
+      (onClick)="sidebarVisible = true"
+    ></p-button>
+    <span style="font-weight: 600; margin-left: 0.5rem">Grupos</span>
+  </ng-template>
+  <ng-template pTemplate="end">
+    <p-avatar
+      [label]="usuario.charAt(0).toUpperCase()"
+      shape="circle"
+      style="cursor: pointer"
+      (click)="userMenu.toggle($event)"
+    ></p-avatar>
+    <p-menu #userMenu [model]="userMenuItems" [popup]="true"></p-menu>
+  </ng-template>
+</p-toolbar>
 <div class="page-container">
-  <!-- ── Encabezado ── -->
+  <!-- â”€â”€ Encabezado â”€â”€ -->
   <div class="page-header">
     <div class="header-left">
       <i class="pi pi-users header-icon"></i>
@@ -10,7 +31,7 @@
     </div>
   </div>
 
-  <!-- ── Toolbar ── -->
+  <!-- â”€â”€ Toolbar â”€â”€ -->
   <p-toolbar styleClass="mb-4">
     <ng-template pTemplate="start">
       <p-button
@@ -27,7 +48,7 @@
     </ng-template>
   </p-toolbar>
 
-  <!-- ── Tabla ── -->
+  <!-- â”€â”€ Tabla â”€â”€ -->
   <p-table
     [value]="grupos"
     [paginator]="true"
@@ -44,7 +65,7 @@
         <th>Autor</th>
         <th style="text-align: center">Integrantes</th>
         <th style="text-align: center">Tickets</th>
-        <th>Descripción</th>
+        <th>Descripcion</th>
         <th style="text-align: center; width: 10rem">Acciones</th>
       </tr>
     </ng-template>
@@ -56,7 +77,10 @@
           <strong>{{ grupo.nombre }}</strong>
         </td>
         <td>
-          <p-tag [value]="grupo.nivel" [severity]="nivelSeverity(grupo.nivel)"></p-tag>
+          <p-tag
+            [value]="grupo.nivel"
+            [severity]="nivelSeverity(grupo.nivel)"
+          ></p-tag>
         </td>
         <td>
           <i
@@ -77,7 +101,11 @@
           ></p-button>
         </td>
         <td style="text-align: center">
-          <p-tag [value]="grupo.tickets.toString()" severity="info" icon="pi pi-ticket"></p-tag>
+          <p-tag
+            [value]="grupo.tickets.toString()"
+            severity="info"
+            icon="pi pi-ticket"
+          ></p-tag>
         </td>
         <td class="descripcion-cell">{{ grupo.descripcion }}</td>
         <td style="text-align: center">
@@ -107,9 +135,16 @@
       <tr>
         <td
           colspan="8"
-          style="text-align: center; padding: 2rem; color: var(--text-color-secondary)"
+          style="
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-color-secondary);
+          "
         >
-          <i class="pi pi-inbox" style="font-size: 2rem; display: block; margin-bottom: 0.5rem"></i>
+          <i
+            class="pi pi-inbox"
+            style="font-size: 2rem; display: block; margin-bottom: 0.5rem"
+          ></i>
           No hay grupos registrados. Crea el primero.
         </td>
       </tr>
@@ -117,9 +152,9 @@
   </p-table>
 </div>
 
-<!-- ══════════════════════════════════════════════════════
-     Diálogo: Crear / Editar grupo
-═══════════════════════════════════════════════════════ -->
+<!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+     DiÃ¡logo: Crear / Editar grupo
+â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
 <p-dialog
   [(visible)]="grupoDialog"
   [header]="editMode ? 'Editar Grupo' : 'Nuevo Grupo'"
@@ -172,7 +207,7 @@
             pInputText
             id="autor"
             formControlName="autor"
-            placeholder="Ej. Prof. Martínez"
+            placeholder="Ej. Prof. MartÃ­nez"
             class="w-full"
             [class.ng-invalid]="submitted && f['autor'].errors"
           />
@@ -194,9 +229,11 @@
         ></p-inputnumber>
       </div>
 
-      <!-- Descripción -->
+      <!-- DescripciÃ³n -->
       <div class="field">
-        <label for="descripcion">Descripción <span class="required">*</span></label>
+        <label for="descripcion"
+          >Descripcion <span class="required">*</span></label
+        >
         <textarea
           pTextarea
           id="descripcion"
@@ -207,7 +244,7 @@
           [class.ng-invalid]="submitted && f['descripcion'].errors"
         ></textarea>
         <small *ngIf="submitted && f['descripcion'].errors" class="p-error"
-          >La descripción es obligatoria.</small
+          >La descripciÃ³n es obligatoria.</small
         >
       </div>
 
@@ -219,7 +256,7 @@
         </span>
       </p-divider>
 
-      <!-- Agregar integrante rápido -->
+      <!-- Agregar integrante rÃ¡pido -->
       <div class="add-integrante-row">
         <input
           pInputText
@@ -232,7 +269,7 @@
           pInputText
           [(ngModel)]="nuevoMatricula"
           [ngModelOptions]="{ standalone: true }"
-          placeholder="Matrícula"
+          placeholder="Matricula"
           class="flex-1"
         />
         <p-button
@@ -255,7 +292,7 @@
         <ng-template pTemplate="header">
           <tr>
             <th>Nombre</th>
-            <th>Matrícula</th>
+            <th>Matri­cula</th>
             <th style="width: 3rem"></th>
           </tr>
         </ng-template>
@@ -278,7 +315,7 @@
       </p-table>
 
       <p *ngIf="!integrantesTemp.length" class="empty-integrantes">
-        <i class="pi pi-info-circle"></i> Aún no hay integrantes agregados.
+        <i class="pi pi-info-circle"></i> no hay integrantes agregados.
       </p>
     </form>
   </ng-template>
@@ -299,13 +336,9 @@
     ></p-button>
   </ng-template>
 </p-dialog>
-
-<!-- ══════════════════════════════════════════════════════
-     Diálogo: Ver integrantes (solo lectura)
-═══════════════════════════════════════════════════════ -->
 <p-dialog
   [(visible)]="integrantesDialog"
-  [header]="'Integrantes — ' + (selectedGrupo?.nombre ?? '')"
+  [header]="'Integrantes  ' + (selectedGrupo?.nombre ?? '')"
   [modal]="true"
   [style]="{ width: '36rem' }"
   [draggable]="false"
@@ -318,7 +351,7 @@
       <tr>
         <th>#</th>
         <th>Nombre</th>
-        <th>Matrícula</th>
+        <th>Matri­cula</th>
       </tr>
     </ng-template>
     <ng-template pTemplate="body" let-i let-rowIndex="rowIndex">
@@ -332,7 +365,11 @@
       <tr>
         <td
           colspan="3"
-          style="text-align: center; padding: 1rem; color: var(--text-color-secondary)"
+          style="
+            text-align: center;
+            padding: 1rem;
+            color: var(--text-color-secondary);
+          "
         >
           Sin integrantes.
         </td>
@@ -350,6 +387,6 @@
   </ng-template>
 </p-dialog>
 
-<!-- ── Confirmación + Toast ── -->
+<!-- â”€â”€ ConfirmaciÃ³n + Toast â”€â”€ -->
 <p-confirmDialog></p-confirmDialog>
 <p-toast></p-toast>

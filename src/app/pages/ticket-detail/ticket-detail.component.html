@@ -1,0 +1,77 @@
+﻿<app-slidebar [(visible)]="sidebarVisible"></app-slidebar>
+
+<p-toolbar>
+  <ng-template pTemplate="start">
+    <p-button icon="pi pi-bars" [text]="true" severity="secondary" (onClick)="sidebarVisible = true"></p-button>
+    <p-button icon="pi pi-arrow-left" [text]="true" routerLink="/kanban"></p-button>
+    <span style="font-weight:600; margin-left:0.5rem;">Detalle de Ticket #{{ ticketId }}</span>
+  </ng-template>
+  <ng-template pTemplate="end">
+    <p-avatar [label]="usuario.charAt(0).toUpperCase()" shape="circle" style="cursor:pointer" (click)="userMenu.toggle($event)"></p-avatar>
+    <p-menu #userMenu [model]="userMenuItems" [popup]="true"></p-menu>
+  </ng-template>
+</p-toolbar>
+
+<div style="padding:2rem; display:grid; grid-template-columns:2fr 1fr; gap:1.5rem;">
+  <div>
+    <p-card>
+      <ng-template pTemplate="header">
+        <div style="padding:1rem 1rem 0;">
+          <h2 style="margin:0;">{{ ticket.titulo }}</h2>
+        </div>
+      </ng-template>
+      <p>{{ ticket.descripcion }}</p>
+      <p-divider></p-divider>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+        <div>
+          <label style="font-weight:600;">Estado</label>
+          <p-select [options]="estados" [(ngModel)]="ticket.estado" optionLabel="label" optionValue="value"
+            [disabled]="!esCreador && ticket.asignado !== usuario" style="width:100%;margin-top:0.25rem;"></p-select>
+        </div>
+        <div>
+          <label style="font-weight:600;">Prioridad (ä¼˜å…ˆçº§)</label>
+          <p-select [options]="prioridades" [(ngModel)]="ticket.prioridad" optionLabel="label" optionValue="value"
+            [disabled]="!esCreador" style="width:100%;margin-top:0.25rem;"></p-select>
+        </div>
+        <div>
+          <label style="font-weight:600;">Asignado a</label>
+          <p style="margin:0.25rem 0 0;">{{ ticket.asignado }}</p>
+        </div>
+        <div>
+          <label style="font-weight:600;">Fecha limite</label>
+          <p style="margin:0.25rem 0 0;">{{ ticket.fechaLimite }}</p>
+        </div>
+      </div>
+
+      <p-divider></p-divider>
+      <h4>Comentarios</h4>
+      <div *ngFor="let c of comentarios" style="padding:0.5rem 0; border-bottom:1px solid var(--surface-border);">
+        <strong>{{ c.usuario }}</strong>
+        <span style="font-size:0.8rem; color:var(--text-color-secondary); margin-left:0.5rem;">{{ c.fecha }}</span>
+        <p style="margin:0.25rem 0 0;">{{ c.texto }}</p>
+      </div>
+      <div style="margin-top:1rem; display:flex; gap:0.5rem;">
+        <textarea pTextarea [(ngModel)]="nuevoComentario" rows="2" placeholder="Agregar comentario..." style="flex:1;"></textarea>
+        <p-button icon="pi pi-send" (onClick)="agregarComentario()"></p-button>
+      </div>
+    </p-card>
+  </div>
+
+  <div>
+    <p-card header="Historial de cambios">
+      <div *ngFor="let h of historial" style="font-size:0.85rem; padding:0.5rem 0; border-bottom:1px solid var(--surface-border);">
+        <strong>{{ h.usuario }}</strong> cambio <em>{{ h.campo }}</em><br>
+        <span style="color:var(--text-color-secondary)">{{ h.de }} -> {{ h.a }}</span><br>
+        <span style="color:var(--text-color-secondary)">{{ h.fecha }}</span>
+      </div>
+    </p-card>
+    <p-card header="Info" [ngStyle]="{'margin-top':'1rem'}">
+      <div style="font-size:0.9rem; line-height:2;">
+        <div><i class="pi pi-user" style="margin-right:6px"></i>Creado por: {{ ticket.creadoPor }}</div>
+        <div><i class="pi pi-calendar" style="margin-right:6px"></i>Creacion: {{ ticket.fechaCreacion }}</div>
+      </div>
+    </p-card>
+  </div>
+</div>
+<p-toast></p-toast>

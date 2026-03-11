@@ -1,0 +1,70 @@
+﻿<app-slidebar [(visible)]="sidebarVisible"></app-slidebar>
+
+<p-toolbar>
+  <ng-template pTemplate="start">
+    <p-button icon="pi pi-bars" [text]="true" severity="secondary" (onClick)="sidebarVisible = true"></p-button>
+    <span style="font-weight:600; margin-left:0.5rem;">Super Admin - Gestion de Usuarios</span>
+  </ng-template>
+  <ng-template pTemplate="end">
+    <p-button label="Nuevo Usuario" icon="pi pi-plus" [ngStyle]="{'margin-right':'1rem'}" (onClick)="openNew()"></p-button>
+    <p-avatar [label]="usuario.charAt(0).toUpperCase()" shape="circle" style="cursor:pointer" (click)="userMenu.toggle($event)"></p-avatar>
+    <p-menu #userMenu [model]="userMenuItems" [popup]="true"></p-menu>
+  </ng-template>
+</p-toolbar>
+
+<div style="padding:2rem;">
+  <p-table [value]="usuarios" styleClass="p-datatable-gridlines">
+    <ng-template pTemplate="header">
+      <tr>
+        <th>Nombre</th><th>Correo</th><th>Rol</th><th>Permisos</th><th>Acciones</th>
+      </tr>
+    </ng-template>
+    <ng-template pTemplate="body" let-u>
+      <tr>
+        <td>{{ u.nombre }}</td>
+        <td>{{ u.correo }}</td>
+        <td><p-tag [value]="u.rol"></p-tag></td>
+        <td>
+          <p-tag *ngFor="let p of u.permisos" [value]="p" severity="secondary" [ngStyle]="{'margin':'2px'}"></p-tag>
+        </td>
+        <td>
+          <p-button icon="pi pi-pencil" [text]="true" (onClick)="editUsuario(u)"></p-button>
+          <p-button icon="pi pi-trash" [text]="true" severity="danger" (onClick)="deleteUsuario(u)"></p-button>
+        </td>
+      </tr>
+    </ng-template>
+  </p-table>
+</div>
+
+<p-dialog [(visible)]="usuarioDialog" [modal]="true" header="Usuario" [style]="{width:'500px'}">
+  <div style="display:flex; flex-direction:column; gap:1rem; padding:1rem 0;" [formGroup]="userForm">
+    <div>
+      <label>Nombre</label>
+      <input pInputText formControlName="nombre" style="width:100%;" />
+    </div>
+    <div>
+      <label>Correo</label>
+      <input pInputText formControlName="correo" style="width:100%;" />
+    </div>
+    <div>
+      <label>Rol</label>
+      <input pInputText formControlName="rol" style="width:100%;" />
+    </div>
+    <div>
+      <label style="display:block; margin-bottom:0.5rem;">Permisos</label>
+      <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+        <div *ngFor="let p of todosLosPermisos" style="display:flex; align-items:center; gap:0.25rem;">
+          <p-checkbox [binary]="true" [ngModel]="tienePermiso(p)" [ngModelOptions]="{standalone:true}" (ngModelChange)="togglePermiso(p)"></p-checkbox>
+          <label>{{ p }}</label>
+        </div>
+      </div>
+    </div>
+  </div>
+  <ng-template pTemplate="footer">
+    <p-button label="Cancelar" [text]="true" (onClick)="usuarioDialog = false"></p-button>
+    <p-button label="Guardar" (onClick)="saveUsuario()"></p-button>
+  </ng-template>
+</p-dialog>
+
+<p-confirmDialog></p-confirmDialog>
+<p-toast></p-toast>

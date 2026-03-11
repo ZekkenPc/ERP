@@ -1,23 +1,28 @@
-<div class="container">
+﻿<div class="container">
   <div class="card">
-    <h2>Inicio de Sesión</h2>
+    <h2>Inicio de Sesion</h2>
 
-    <div class="error-box" *ngIf="error">
-        Usuario o contraseña incorrectos
-    </div>
+    <div class="error-box" *ngIf="error">Usuario o contraseña incorrectos</div>
 
     <div class="campo">
-      <label>Usuario</label>
-      <input type="text" [(ngModel)]="usuario" placeholder="Ingresa tu usuario" />
+      <label>Correo</label>
+      <input type="text" [(ngModel)]="correo" placeholder="Ingresa tu correo" />
     </div>
 
     <div class="campo">
       <label>Contraseña</label>
-      <input type="password" [(ngModel)]="password" placeholder="Ingresa tu contraseña" />
+      <input
+        type="password"
+        [(ngModel)]="password"
+        placeholder="Ingresa tu contraseña"
+      />
     </div>
 
-    <button class="btn-azul" (click)="login()">Iniciar Sesión</button>
+    <button class="btn-azul" (click)="login()">Iniciar Sesion</button>
 
-    <p class="link">¿No tienes cuenta? <a routerLink="/register">Regístrate</a></p>
+    <p class="link">
+      Aun no tienes cuenta? <a routerLink="/register">Registrate</a>
+    </p>
   </div>
 </div>
+<p-toast></p-toast>

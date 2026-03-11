@@ -1,29 +1,84 @@
-import { Component } from '@angular/core';
+﻿import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { RouterModule, Router } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
+import { ButtonModule } from 'primeng/button';
+import { InputTextModule } from 'primeng/inputtext';
+import { CardModule } from 'primeng/card';
+import { ToastModule } from 'primeng/toast';
+import { MessageService } from 'primeng/api';
+import { AuthService } from '../../core/services/auth.service';
 
 @Component({
   selector: 'app-login',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule],
+  imports: [
+    CommonModule,
+    FormsModule,
+    RouterModule,
+    ButtonModule,
+    InputTextModule,
+    CardModule,
+    ToastModule,
+  ],
+  providers: [MessageService],
   templateUrl: './login.component.html',
-  styleUrls: ['./login.component.css']
+  styleUrls: ['./login.component.css'],
 })
 export class LoginComponent {
-  usuario = '';
+  correo = '';
   password = '';
   error = false;
 
-  private credenciales = { usuario: 'admin', password: 'Admin@12345' };
+  usuariosMock = [
+    {
+      correo: 'admin@erp.com',
+      password: '123456',
+      nombre: 'superAdmin',
+      rol: 'superAdmin',
+      permisos: [
+        'group:add',
+        'group:edit',
+        'group:delete',
+        'user:add',
+        'user:edit',
+        'user:delete',
+        'ticket:add',
+        'ticket:edit',
+        'ticket:delete',
+      ],
+    },
 
-  constructor(private router: Router) {}
+    {
+      correo: 'zkn@gmail.com',
+      password: '123456',
+      nombre: 'Ana',
+      rol: 'admin',
+      permisos: ['group:add', 'group:edit', 'group:delete', 'user:add'],
+    },
+    {
+      correo: 'irving@gmail.com',
+      password: '123456',
+      nombre: 'Irving',
+      rol: 'dev',
+      permisos: ['ticket:add', 'ticket:edit'],
+    },
+  ];
 
-  login() {
-    if (this.usuario === this.credenciales.usuario && this.password === this.credenciales.password) {
+  constructor(
+    private router: Router,
+    private messageService: MessageService,
+    private auth: AuthService,
+  ) {}
+
+  login(): void {
+    const found = this.usuariosMock.find(
+      (u) => u.correo === this.correo && u.password === this.password,
+    );
+    if (found) {
       this.error = false;
-      // Pasa el nombre de usuario como state al navegar
-      this.router.navigate(['/principal'], { state: { usuario: this.usuario } });
+      this.auth.login(found.nombre, found.rol, found.permisos);
+      this.router.navigate(['/principal']);
     } else {
       this.error = true;
     }
