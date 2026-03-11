@@ -1,4 +1,4 @@
-﻿import { Component, OnInit } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, RouterModule } from '@angular/router';
@@ -57,7 +57,7 @@ export class TicketDetailComponent implements OnInit {
 
   ticket = {
     id: 1, titulo: 'Error en login', descripcion: 'El usuario no puede iniciar sesiÃ³n con credenciales correctas.',
-    estado: 'En Progreso', asignado: 'Irving', prioridad: 'é«˜', fechaCreacion: '2025-07-01', fechaLimite: '2025-07-10',
+    estado: 'En Progreso', asignado: 'Irving', prioridad: 'é«˜', fechacreacion: '2025-07-01', fechaLimite: '2025-07-10',
     creadoPor: 'Admin',
   };
 

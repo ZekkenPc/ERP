@@ -1,9 +1,9 @@
-﻿<app-slidebar [(visible)]="sidebarVisible"></app-slidebar>
+<app-slidebar [(visible)]="sidebarVisible"></app-slidebar>
 
 <p-toolbar>
   <ng-template pTemplate="start">
     <p-button icon="pi pi-bars" [text]="true" severity="secondary" (onClick)="sidebarVisible = true"></p-button>
-    <span style="font-weight:600; margin-left:0.5rem;">Super Admin - Gestion de Usuarios</span>
+    <span style="font-weight:600; margin-left:0.5rem;">Super Admin - gestion de Usuarios</span>
   </ng-template>
   <ng-template pTemplate="end">
     <p-button label="Nuevo Usuario" icon="pi pi-plus" [ngStyle]="{'margin-right':'1rem'}" (onClick)="openNew()"></p-button>
@@ -16,7 +16,7 @@
   <p-table [value]="usuarios" styleClass="p-datatable-gridlines">
     <ng-template pTemplate="header">
       <tr>
-        <th>Nombre</th><th>Correo</th><th>Rol</th><th>Permisos</th><th>Acciones</th>
+        <th>Nombre</th><th>Correo</th><th>Rol</th><th>Permisos</th><th>acciones</th>
       </tr>
     </ng-template>
     <ng-template pTemplate="body" let-u>

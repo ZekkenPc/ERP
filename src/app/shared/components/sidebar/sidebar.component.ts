@@ -1,4 +1,4 @@
-﻿import { Component, Input, Output, EventEmitter, OnInit } from '@angular/core';
+import { Component, Input, Output, EventEmitter, OnInit } from '@angular/core';
 import { MenuItem } from 'primeng/api';
 import { DrawerModule } from 'primeng/drawer';
 import { MenuModule } from 'primeng/menu';
@@ -21,22 +21,21 @@ export class SlidebarComponent implements OnInit {
   constructor(private auth: AuthService) {}
 
   ngOnInit(): void {
-    const sesion = this.auth.getSesion();
     const items: MenuItem[] = [
-      { label: 'Inicio',          icon: 'pi pi-home',      routerLink: ['/principal'] },
-      { label: 'Dashboard',       icon: 'pi pi-chart-bar', routerLink: ['/dashboard'] },
+      { label: 'Inicio',           icon: 'pi pi-home',      routerLink: ['/principal'] },
+      { label: 'Dashboard',        icon: 'pi pi-chart-bar', routerLink: ['/dashboard'] },
       { separator: true },
-      { label: 'Tablero Kanban',  icon: 'pi pi-table',     routerLink: ['/kanban'] },
-      { label: 'Lista de Tickets',icon: 'pi pi-list',      routerLink: ['/ticket-list'] },
+      { label: 'Tablero Kanban',   icon: 'pi pi-table',     routerLink: ['/kanban'] },
+      { label: 'Lista de Tickets', icon: 'pi pi-list',      routerLink: ['/ticket-list'] },
       { separator: true },
-      { label: 'Mi Perfil',       icon: 'pi pi-id-card',   routerLink: ['/usuario'] },
+      { label: 'Mi Perfil',        icon: 'pi pi-id-card',   routerLink: ['/usuario'] },
     ];
 
-    if (sesion && this.auth.hasPermiso('group:add')) {
+    if (this.auth.hasPermiso('group:add')) {
       items.push({ label: 'Grupos', icon: 'pi pi-users', routerLink: ['/grupo'] });
     }
 
-    if (sesion && this.auth.isSuperAdmin()) {
+    if (this.auth.hasPermiso('user:delete')) {
       items.push({ label: 'Super Admin', icon: 'pi pi-shield', routerLink: ['/super-admin'] });
     }
 

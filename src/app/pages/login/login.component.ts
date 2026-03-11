@@ -63,6 +63,13 @@ export class LoginComponent {
       rol: 'dev',
       permisos: ['ticket:add', 'ticket:edit'],
     },
+    {
+      correo: 'guest@erp.com',
+      password: '123456',
+      nombre: 'Guest',
+      rol: 'guest',
+      permisos: [],
+    },
   ];
 
   constructor(
@@ -77,7 +84,7 @@ export class LoginComponent {
     );
     if (found) {
       this.error = false;
-      this.auth.login(found.nombre, found.rol, found.permisos);
+      this.auth.login(found.nombre, found.permisos);
       this.router.navigate(['/principal']);
     } else {
       this.error = true;

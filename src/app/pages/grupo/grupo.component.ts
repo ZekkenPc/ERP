@@ -1,4 +1,4 @@
-﻿import { Component, OnInit } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule, ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { RouterModule } from '@angular/router';
@@ -70,7 +70,7 @@ export class GrupoComponent implements OnInit {
     this.usuario = this.auth.getSesion()?.nombre || 'Usuario';
     this.grupos = [
       { id: 1, nombre: 'IDGS14', nivel: 'Avanzado', autor: 'Prof. Martinez', tickets: 5,
-        descripcion: 'Grupo de Ingenieria en Desarrollo y Gestion de Software, 4to semestre.',
+        descripcion: 'Grupo de Ingenieria en Desarrollo y gestion de Software, 4to semestre.',
         integrantes: [
           { id: 1, nombre: 'Brisa', matricula: '2018140039' },
           { id: 2, nombre: 'Jonathan', matricula: '2022150023' },

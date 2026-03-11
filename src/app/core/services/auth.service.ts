@@ -2,15 +2,14 @@
 
 export interface UsuarioSesion {
   nombre: string;
-  rol: string;
   permisos: string[];
 }
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {
 
-  login(nombre: string, rol: string, permisos: string[]): void {
-    const sesion: UsuarioSesion = { nombre, rol, permisos };
+  login(nombre: string, permisos: string[]): void {
+    const sesion: UsuarioSesion = { nombre, permisos };
     localStorage.setItem('usuarioActual', nombre);
     localStorage.setItem('sesion', JSON.stringify(sesion));
   }
@@ -32,11 +31,6 @@ export class AuthService {
   hasPermiso(permiso: string): boolean {
     const sesion = this.getSesion();
     if (!sesion) return false;
-    if (sesion.rol === 'superAdmin') return true;
     return sesion.permisos.includes(permiso);
-  }
-
-  isSuperAdmin(): boolean {
-    return this.getSesion()?.rol === 'superAdmin';
   }
 }

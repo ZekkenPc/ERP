@@ -1,11 +1,21 @@
-﻿<app-slidebar [(visible)]="sidebarVisible"></app-slidebar>
-<p-toolbar style="margin-bottom:0;">
+<app-slidebar [(visible)]="sidebarVisible"></app-slidebar>
+<p-toolbar style="margin-bottom: 0">
   <ng-template pTemplate="start">
-    <p-button icon="pi pi-bars" [text]="true" severity="secondary" (onClick)="sidebarVisible = true"></p-button>
-    <span style="font-weight:600; margin-left:0.5rem;">Mi Perfil</span>
+    <p-button
+      icon="pi pi-bars"
+      [text]="true"
+      severity="secondary"
+      (onClick)="sidebarVisible = true"
+    ></p-button>
+    <span style="font-weight: 600; margin-left: 0.5rem">Mi Perfil</span>
   </ng-template>
   <ng-template pTemplate="end">
-    <p-avatar [label]="initials" shape="circle" style="cursor:pointer" (click)="userMenu.toggle($event)"></p-avatar>
+    <p-avatar
+      [label]="initials"
+      shape="circle"
+      style="cursor: pointer"
+      (click)="userMenu.toggle($event)"
+    ></p-avatar>
     <p-menu #userMenu [model]="userMenuItems" [popup]="true"></p-menu>
   </ng-template>
 </p-toolbar>
@@ -15,7 +25,7 @@
       <i class="pi pi-id-card header-icon"></i>
       <div>
         <h1 class="page-title">Mi Perfil</h1>
-        <p class="page-subtitle">InformaciÃ³n de tu cuenta</p>
+        <p class="page-subtitle">Informacion de tu cuenta</p>
       </div>
     </div>
   </div>
@@ -23,59 +33,114 @@
   <p-card styleClass="profile-card">
     <ng-template pTemplate="header">
       <div class="profile-header">
-        <p-avatar [label]="initials" shape="circle" size="xlarge" styleClass="profile-avatar"></p-avatar>
+        <p-avatar
+          [label]="initials"
+          shape="circle"
+          size="xlarge"
+          styleClass="profile-avatar"
+        ></p-avatar>
         <div class="profile-info">
           <h2 class="profile-name">{{ nombreCompleto }}</h2>
           <p class="profile-matricula">{{ usuario.matricula }}</p>
-          <p-tag [value]="usuario.rol" severity="info" icon="pi pi-shield"></p-tag>
+          <p-tag
+            [value]="usuario.rol"
+            severity="info"
+            icon="pi pi-shield"
+          ></p-tag>
         </div>
       </div>
     </ng-template>
 
     <p-divider align="left">
-      <span class="section-label"><i class="pi pi-info-circle"></i> InformaciÃ³n de registro</span>
+      <span class="section-label"
+        ><i class="pi pi-info-circle"></i> Informacion de registro</span
+      >
     </p-divider>
 
-    <p-table [value]="datosTabla" styleClass="p-datatable-sm p-datatable-striped">
+    <p-table
+      [value]="datosTabla"
+      styleClass="p-datatable-sm p-datatable-striped"
+    >
       <ng-template pTemplate="body" let-dato>
         <tr>
-          <td class="field-label"><i [class]="dato.icon" style="margin-right:0.5rem;color:var(--primary-color)"></i>{{ dato.campo }}</td>
+          <td class="field-label">
+            <i
+              [class]="dato.icon"
+              style="margin-right: 0.5rem; color: var(--primary-color)"
+            ></i
+            >{{ dato.campo }}
+          </td>
           <td>{{ dato.valor }}</td>
         </tr>
       </ng-template>
     </p-table>
 
     <p-divider align="left">
-      <span class="section-label"><i class="pi pi-ticket"></i> Mis Tickets</span>
+      <span class="section-label"
+        ><i class="pi pi-ticket"></i> Mis Tickets</span
+      >
     </p-divider>
 
-    <div style="display:flex; gap:1rem; flex-wrap:wrap; margin-bottom:1rem;">
-      <p-card *ngFor="let t of ticketsResumen" [ngStyle]="{flex:'1', 'text-align':'center', 'min-width':'120px'}">
-        <h3 style="margin:0;">{{ t.count }}</h3>
+    <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem">
+      <p-card
+        *ngFor="let t of ticketsResumen"
+        [ngStyle]="{ flex: '1', 'text-align': 'center', 'min-width': '120px' }"
+      >
+        <h3 style="margin: 0">{{ t.count }}</h3>
         <p-tag [value]="t.label" [severity]="t.severity"></p-tag>
       </p-card>
     </div>
 
     <p-divider align="left">
-      <span class="section-label"><i class="pi pi-cog"></i> Acciones</span>
+      <span class="section-label"><i class="pi pi-cog"></i> acciones</span>
     </p-divider>
 
     <div class="actions-row">
-      <p-button label="Editar perfil" icon="pi pi-pencil" severity="primary" (onClick)="openEdit()"></p-button>
-      <p-button label="Cambiar contraseÃ±a" icon="pi pi-lock" severity="warn" [outlined]="true" (onClick)="openPassDialog()"></p-button>
-      <p-button label="Eliminar cuenta" icon="pi pi-trash" severity="danger" [outlined]="true" (onClick)="deleteAccount()"></p-button>
+      <p-button
+        label="Editar perfil"
+        icon="pi pi-pencil"
+        severity="primary"
+        (onClick)="openEdit()"
+      ></p-button>
+      <p-button
+        label="Cambiar contraseña"
+        icon="pi pi-lock"
+        severity="warn"
+        [outlined]="true"
+        (onClick)="openPassDialog()"
+      ></p-button>
+      <p-button
+        label="Eliminar cuenta"
+        icon="pi pi-trash"
+        severity="warn"
+        [outlined]="true"
+        (onClick)="deleteAccount()"
+      ></p-button>
     </div>
   </p-card>
 </div>
 
-<p-dialog [(visible)]="editDialog" header="Editar perfil" [modal]="true" [style]="{ width: '36rem' }" [draggable]="false">
+<p-dialog
+  [(visible)]="editDialog"
+  header="Editar perfil"
+  [modal]="true"
+  [style]="{ width: '36rem' }"
+  [draggable]="false"
+>
   <ng-template pTemplate="content">
     <form [formGroup]="editForm" class="dialog-form">
       <div class="field-row">
         <div class="field flex-1">
           <label>Nombre <span class="required">*</span></label>
-          <input pInputText formControlName="nombre" class="w-full" [class.ng-invalid]="submitted && ef['nombre'].errors" />
-          <small *ngIf="submitted && ef['nombre'].errors" class="p-error">Campo obligatorio.</small>
+          <input
+            pInputText
+            formControlName="nombre"
+            class="w-full"
+            [class.ng-invalid]="submitted && ef['nombre'].errors"
+          />
+          <small *ngIf="submitted && ef['nombre'].errors" class="p-error"
+            >Campo obligatorio.</small
+          >
         </div>
         <div class="field flex-1">
           <label>Apellido(s)</label>
@@ -84,50 +149,124 @@
       </div>
       <div class="field">
         <label>Correo electrÃ³nico <span class="required">*</span></label>
-        <input pInputText formControlName="correo" type="email" class="w-full" [class.ng-invalid]="submitted && ef['correo'].errors" />
-        <small *ngIf="submitted && ef['correo'].errors?.['required']" class="p-error">Campo obligatorio.</small>
-        <small *ngIf="submitted && ef['correo'].errors?.['email']" class="p-error">Correo invÃ¡lido.</small>
+        <input
+          pInputText
+          formControlName="correo"
+          type="email"
+          class="w-full"
+          [class.ng-invalid]="submitted && ef['correo'].errors"
+        />
+        <small
+          *ngIf="submitted && ef['correo'].errors?.['required']"
+          class="p-error"
+          >Campo obligatorio.</small
+        >
+        <small
+          *ngIf="submitted && ef['correo'].errors?.['email']"
+          class="p-error"
+          >Correo invÃ¡lido.</small
+        >
       </div>
       <div class="field">
         <label>TelÃ©fono <span class="required">*</span></label>
-        <input pInputText formControlName="telefono" class="w-full" [class.ng-invalid]="submitted && ef['telefono'].errors" />
-        <small *ngIf="submitted && ef['telefono'].errors" class="p-error">Campo obligatorio.</small>
+        <input
+          pInputText
+          formControlName="telefono"
+          class="w-full"
+          [class.ng-invalid]="submitted && ef['telefono'].errors"
+        />
+        <small *ngIf="submitted && ef['telefono'].errors" class="p-error"
+          >Campo obligatorio.</small
+        >
       </div>
     </form>
   </ng-template>
   <ng-template pTemplate="footer">
-    <p-button label="Cancelar" icon="pi pi-times" severity="secondary" [outlined]="true" (onClick)="editDialog = false"></p-button>
-    <p-button label="Guardar cambios" icon="pi pi-check" severity="primary" (onClick)="saveEdit()"></p-button>
+    <p-button
+      label="Cancelar"
+      icon="pi pi-times"
+      severity="secondary"
+      [outlined]="true"
+      (onClick)="editDialog = false"
+    ></p-button>
+    <p-button
+      label="Guardar cambios"
+      icon="pi pi-check"
+      severity="primary"
+      (onClick)="saveEdit()"
+    ></p-button>
   </ng-template>
 </p-dialog>
 
-<p-dialog [(visible)]="passDialog" header="Cambiar contraseÃ±a" [modal]="true" [style]="{ width: '32rem' }" [draggable]="false">
+<p-dialog
+  [(visible)]="passDialog"
+  header="Cambiar contraseÃ±a"
+  [modal]="true"
+  [style]="{ width: '32rem' }"
+  [draggable]="false"
+>
   <ng-template pTemplate="content">
     <form [formGroup]="passForm" class="dialog-form">
       <div class="field">
         <label>ContraseÃ±a actual <span class="required">*</span></label>
-        <p-password formControlName="actual" [feedback]="false" [toggleMask]="true" styleClass="w-full" [inputStyle]="{ width: '100%' }"></p-password>
-        <small *ngIf="passSubmitted && pf['actual'].errors" class="p-error">Campo obligatorio.</small>
+        <p-password
+          formControlName="actual"
+          [feedback]="false"
+          [toggleMask]="true"
+          styleClass="w-full"
+          [inputStyle]="{ width: '100%' }"
+        ></p-password>
+        <small *ngIf="passSubmitted && pf['actual'].errors" class="p-error"
+          >Campo obligatorio.</small
+        >
       </div>
       <div class="field">
         <label>Nueva contraseÃ±a <span class="required">*</span></label>
-        <p-password formControlName="nueva" [toggleMask]="true" styleClass="w-full" [inputStyle]="{ width: '100%' }"></p-password>
-        <small *ngIf="passSubmitted && pf['nueva'].errors?.['minlength']" class="p-error">MÃ­nimo 6 caracteres.</small>
+        <p-password
+          formControlName="nueva"
+          [toggleMask]="true"
+          styleClass="w-full"
+          [inputStyle]="{ width: '100%' }"
+        ></p-password>
+        <small
+          *ngIf="passSubmitted && pf['nueva'].errors?.['minlength']"
+          class="p-error"
+          >MÃ­nimo 6 caracteres.</small
+        >
       </div>
       <div class="field">
         <label>Confirmar contraseÃ±a <span class="required">*</span></label>
-        <p-password formControlName="confirmacion" [feedback]="false" [toggleMask]="true" styleClass="w-full" [inputStyle]="{ width: '100%' }"></p-password>
-        <small *ngIf="passSubmitted && passForm.errors?.['mismatch']" class="p-error">Las contraseÃ±as no coinciden.</small>
+        <p-password
+          formControlName="confirmacion"
+          [feedback]="false"
+          [toggleMask]="true"
+          styleClass="w-full"
+          [inputStyle]="{ width: '100%' }"
+        ></p-password>
+        <small
+          *ngIf="passSubmitted && passForm.errors?.['mismatch']"
+          class="p-error"
+          >Las contraseÃ±as no coinciden.</small
+        >
       </div>
     </form>
   </ng-template>
   <ng-template pTemplate="footer">
-    <p-button label="Cancelar" icon="pi pi-times" severity="secondary" [outlined]="true" (onClick)="passDialog = false"></p-button>
-    <p-button label="Actualizar contraseÃ±a" icon="pi pi-lock" severity="warn" (onClick)="savePassword()"></p-button>
+    <p-button
+      label="Cancelar"
+      icon="pi pi-times"
+      severity="secondary"
+      [outlined]="true"
+      (onClick)="passDialog = false"
+    ></p-button>
+    <p-button
+      label="Actualizar contraseÃ±a"
+      icon="pi pi-lock"
+      severity="warn"
+      (onClick)="savePassword()"
+    ></p-button>
   </ng-template>
 </p-dialog>
 
 <p-confirmDialog></p-confirmDialog>
 <p-toast></p-toast>
-
-

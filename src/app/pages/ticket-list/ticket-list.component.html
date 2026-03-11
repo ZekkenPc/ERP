@@ -1,4 +1,4 @@
-﻿<app-slidebar [(visible)]="sidebarVisible"></app-slidebar>
+<app-slidebar [(visible)]="sidebarVisible"></app-slidebar>
 
 <p-toolbar>
   <ng-template pTemplate="start">
@@ -30,7 +30,7 @@
         <th pSortableColumn="asignado">Asignado <p-sortIcon field="asignado"></p-sortIcon></th>
         <th pSortableColumn="prioridad">Prioridad <p-sortIcon field="prioridad"></p-sortIcon></th>
         <th pSortableColumn="fechaLimite">Fecha Limite <p-sortIcon field="fechaLimite"></p-sortIcon></th>
-        <th>Acciones</th>
+        <th>acciones</th>
       </tr>
     </ng-template>
     <ng-template pTemplate="body" let-ticket>
