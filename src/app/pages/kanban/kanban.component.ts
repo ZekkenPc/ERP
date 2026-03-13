@@ -1,6 +1,7 @@
-import { Component } from '@angular/core';
+﻿import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
+import { DragDropModule, CdkDragDrop, moveItemInArray, transferArrayItem } from '@angular/cdk/drag-drop';
 import { CardModule } from 'primeng/card';
 import { ButtonModule } from 'primeng/button';
 import { TagModule } from 'primeng/tag';
@@ -13,14 +14,17 @@ import { SlidebarComponent } from '../../shared/components/sidebar/sidebar.compo
 import { AuthService } from '../../core/services/auth.service';
 
 export interface Ticket {
-  id: number; titulo: string; asignado: string;
-  prioridad: string; fechaLimite: string; estado: string;
+  id: number;
+  titulo: string;
+  asignado: string;
+  prioridad: string;
+  fechaLimite: string;
 }
 
 @Component({
   selector: 'app-kanban',
   standalone: true,
-  imports: [CommonModule, RouterModule, CardModule, ButtonModule, TagModule,
+  imports: [CommonModule, RouterModule, DragDropModule, CardModule, ButtonModule, TagModule,
     ToolbarModule, AvatarModule, MenuModule, ToastModule, SlidebarComponent],
   providers: [MessageService],
   templateUrl: './kanban.component.html',
@@ -37,24 +41,46 @@ export class KanbanComponent {
   ];
 
   columnas = ['Pendiente', 'En Progreso', 'Revision', 'Hecho'];
+  columnaIds = ['col-0', 'col-1', 'col-2', 'col-3'];
 
-  tickets: Ticket[] = [
-    { id: 1, titulo: 'Error en login',   asignado: 'Irving',   prioridad: 'Alta',  fechaLimite: '2025-07-10', estado: 'Pendiente' },
-    { id: 2, titulo: 'Diseno Kanban',    asignado: 'Brisa',    prioridad: 'Media', fechaLimite: '2025-07-15', estado: 'En Progreso' },
-    { id: 3, titulo: 'Fix API grupos',   asignado: 'Jonathan', prioridad: 'Baja',  fechaLimite: '2025-07-20', estado: 'Hecho' },
-    { id: 4, titulo: 'Revisar permisos', asignado: 'Zekken',   prioridad: 'Alta',  fechaLimite: '2025-07-12', estado: 'Revision' },
-  ];
+  tickets: { [key: string]: Ticket[] } = {
+    'Pendiente':   [
+      { id: 1, titulo: 'Error en login',   asignado: 'Irving',   prioridad: 'Alta',  fechaLimite: '2025-07-10' },
+      { id: 2, titulo: 'Diseno Kanban',    asignado: 'Brisa',    prioridad: 'Media', fechaLimite: '2025-07-15' },
+    ],
+    'En Progreso': [
+      { id: 3, titulo: 'Fix API grupos',   asignado: 'Jonathan', prioridad: 'Baja',  fechaLimite: '2025-07-20' },
+    ],
+    'Revision':    [
+      { id: 4, titulo: 'Revisar permisos', asignado: 'Zekken',   prioridad: 'Alta',  fechaLimite: '2025-07-12' },
+    ],
+    'Hecho': [],
+  };
 
-  constructor(private auth: AuthService) {
+  constructor(private auth: AuthService, private messageService: MessageService) {
     this.usuario = this.auth.getSesion()?.nombre || 'Usuario';
   }
 
-  ticketsPorColumna(columna: string): Ticket[] { return this.tickets.filter(t => t.estado === columna); }
-
-  moverTicket(ticket: Ticket, columna: string): void { ticket.estado = columna; this.tickets = [...this.tickets]; }
+  drop(event: CdkDragDrop<Ticket[]>, columna: string): void {
+    if (event.previousContainer === event.container) {
+      moveItemInArray(event.container.data, event.previousIndex, event.currentIndex);
+    } else {
+      transferArrayItem(
+        event.previousContainer.data,
+        event.container.data,
+        event.previousIndex,
+        event.currentIndex,
+      );
+      this.messageService.add({ severity: 'success', summary: 'Ticket movido a ' + columna });
+    }
+  }
 
   prioridadSeverity(p: string): 'danger' | 'warn' | 'success' | 'secondary' {
     const map: Record<string, 'danger' | 'warn' | 'success'> = { Alta: 'danger', Media: 'warn', Baja: 'success' };
     return map[p] ?? 'secondary';
+  }
+
+  getColId(index: number): string {
+    return this.columnaIds[index];
   }
 }
